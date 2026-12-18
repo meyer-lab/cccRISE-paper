@@ -65,7 +65,7 @@ ty: .venv
 tables:
 	uv run python -m cccrise_paper.figures.tables
 
-manuscript: tables
+manuscript: figures tables
 	quarto render manuscript
 
 clean:

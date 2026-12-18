@@ -1,4 +1,4 @@
-.PHONY: clean test ty profile-cpu manuscript figures source_data source_data_check tables
+.PHONY: clean test ty profile-cpu manuscript figures source_data source_data_check tables data
 
 # One package per figure (cccrise_paper/figures/figure<N>/; a supplement is nested as
 # figure<N>/figureS_<name>/, or top-level if it supports no one figure), built
@@ -60,6 +60,21 @@ coverage.xml: .venv
 
 ty: .venv
 	uv run ty check cccrise_paper
+
+# Results too large to commit (git-ignored), downloaded from a GitHub release
+# and checked against the sha256 their folder's provenance.yaml records
+DATA_URL = https://github.com/meyer-lab/cccRISE-paper/releases/download/data-v1
+releasedData = cccrise_paper/data/niches/cells_ibd.parquet
+
+data: $(releasedData)
+
+$(releasedData):
+	curl -fL --retry 3 -o $@.part $(DATA_URL)/$(notdir $@)
+	uv run python -c "import sys; from pathlib import Path; from cccrise_paper.runners.provenance import folder_records, sha256_file; \
+		path = Path('$@'); expected = folder_records(path.parent)[path.name]['sha256']; \
+		sys.exit(None if sha256_file('$@.part') == expected else f'{path}: sha256 does not match provenance.yaml')" \
+		|| { rm -f $@.part; exit 1; }
+	mv $@.part $@
 
 # Appendix tables, as spreadsheets in output/tables/, included by the Appendix
 tables:

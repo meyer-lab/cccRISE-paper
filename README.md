@@ -33,6 +33,12 @@ uv sync
 
 On a machine with an NVIDIA GPU, run `uv sync --extra gpu`, which adds CuPy.
 
+The per-cell weights of the IBD fit are too large to commit (`cccrise_paper/data/niches/cells_ibd.parquet`, about 47 MB). They are required to render Figure 5. Download these per-cell results from the repository's [`data-v1` release](https://github.com/meyer-lab/cccRISE-paper/releases/tag/data-v1) with:
+
+```bash
+make data
+```
+
 ## Generating the figures
 
 Build one figure or a single panel from one figure:

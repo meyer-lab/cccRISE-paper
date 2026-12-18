@@ -51,7 +51,7 @@ build-backend = "uv_build"
 module-root = ""
 
 [tool.uv.sources]
-cccrise = { path = "..", editable = true }
+cccrise = { git = "https://github.com/meyer-lab/cccRISE", rev = "74735e4acf0065fb00e075c9e6b58c65dde7a198" }
 
 [dependency-groups]
 dev = [

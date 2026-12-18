@@ -14,3 +14,19 @@ manuscript/.vale/styles/*
 !manuscript/.vale/styles/config/
 # NICHES per-cell weights (~47 MB), over this machine's 20 MB commit limit: hosted outside the repo (see README.md)
 cccrise_paper/data/niches/cells_ibd.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+junit.xml
+*.h5ad
+nohup.out
+.DS_Store
